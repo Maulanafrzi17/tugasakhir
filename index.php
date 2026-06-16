@@ -60,7 +60,7 @@ if (!isset($koneksi)) {
     <header class="header-premium mb-4 shadow-lg">
         <div class="container-fluid px-5 d-flex justify-content-between align-items-center">
             <div class="d-flex align-items-center">
-                <img src="logo.png" width="42" height="42" class="mr-3 rounded shadow-sm" alt="Logo" style="object-fit: contain;">
+                <img src="assets/img/logo.png" width="42" height="42" class="mr-3 rounded shadow-sm" alt="Logo" style="object-fit: contain;">
                 <div>
                     <h2 class="mb-0 font-weight-bold text-uppercase" style="letter-spacing: 1px; font-size: 24px;">Kalurahan Kebonagung</h2>
                     <small class="text-light"><i class="fas fa-map-marker-alt text-warning mr-1"></i> Kapanewon Imogiri, Kabupaten Bantul, Daerah Istimewa Yogyakarta</small>

@@ -67,7 +67,7 @@ if (isset($_GET['hapus'])) {
     <!-- TOP NAVBAR -->
     <nav class="main-header d-flex justify-content-between align-items-center shadow-sm">
         <div class="d-flex align-items-center">
-            <img src="../assets/img/logo.png" width="45" height="45" class="mr-3 rounded bg-white p-1" alt="Logo" onerror="this.src='https://via.placeholder.com/45/114b3e/ffffff?text=LOGO'">
+            <img src="../assets/img/logo.png" width="45" height="45" class="mr-3 rounded" style="object-fit: contain;" onerror="this.src='https://via.placeholder.com/45/114b3e/ffffff?text=LOGO'">
             <h4 class="mb-0 font-weight-bold text-uppercase" style="letter-spacing: 1px; font-size: 20px;">Panel Administrasi Desa</h4>
         </div>
         <a href="logout.php" class="btn btn-danger font-weight-bold px-4" style="border-radius: 8px;"><i class="fas fa-sign-out-alt mr-2"></i>Logout</a>

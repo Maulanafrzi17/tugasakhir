@@ -50,7 +50,7 @@ if (isset($_POST['update_surat'])) {
     <div class="row">
         <div class="col-md-3 col-lg-2 sidebar-admin px-0">
             <div class="text-center mb-4 px-3">
-                <img src="/DESA/assets/img/logo.png" width="60" height="60" class="mb-2" alt="Logo">
+                <img src="/DESA/assets/img/logo.png" width="60" height="60" class="mb-2" alt="Logo" style="object-fit: contain;">
                 <h6 class="font-weight-bold text-uppercase mb-0">Panel Kelurahan</h6>
                 <small class="text-warning">Admin Sistem</small>
             </div>

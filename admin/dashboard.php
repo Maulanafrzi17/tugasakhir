@@ -122,7 +122,7 @@ if (isset($_POST['simpan_event'])) {
     <nav class="main-header d-flex justify-content-between align-items-center shadow-sm">
         <div class="d-flex align-items-center">
             <!-- LOGO DI KIRI POJOK SEPERTI DI INDEX (MENGAMBIL DARI ASSETS/IMG/LOGO.PNG) -->
-            <img src="../assets/img/logo.png" width="45" height="45" class="mr-3 rounded bg-white p-1" alt="Logo Desa" onerror="this.src='https://via.placeholder.com/45/114b3e/ffffff?text=LOGO'">
+            <img src="../assets/img/logo.png" width="45" height="45" class="mr-3 rounded" style="object-fit: contain;" onerror="this.src='https://via.placeholder.com/45/114b3e/ffffff?text=LOGO'">
             <h4 class="mb-0 font-weight-bold text-uppercase" style="letter-spacing: 1px; font-size: 20px;">Dashboard Admin Desa Kebonagung</h4>
         </div>
         <!-- Tombol Logout -->

@@ -282,11 +282,26 @@ if (!isset($koneksi)) {
                         $q_surat = mysqli_query($koneksi, "SELECT * FROM tb_pengajuan WHERE nik_paspor='$search'");
                         if($q_surat && mysqli_num_rows($q_surat) > 0) {
                             while($d = mysqli_fetch_array($q_surat)) {
+                                $status_badge = 'badge-warning';
+                                if ($d['status'] == 'Proses') $status_badge = 'badge-info';
+                                elseif ($d['status'] == 'Selesai') $status_badge = 'badge-success';
+                                
                                 echo "<div class='alert alert-light border p-3 mb-2 small' style='border-radius:8px;'>
                                         <span class='badge badge-success mb-1'><i class='fas fa-envelope mr-1'></i> DATA SURAT MANDIRI</span><br>
+                                        <b>Jenis Surat:</b> ".$d['jenis_surat']."<br>
                                         <b>Keperluan:</b> ".$d['keterangan']."<br>
-                                        <b>Status :</b> <span class='badge badge-warning'>".$d['status']."</span>
-                                      </div>";
+                                        <b>Status :</b> <span class='badge ".$status_badge."'>".$d['status']."</span>";
+                                
+                                // Tombol unduh PDF jika surat sudah selesai
+                                if ($d['status'] == 'Selesai' && !empty($d['file_surat_jadi'])) {
+                                    echo "<br><br><a href='admin/generate_surat.php?download=1&id=".$d['id_pengajuan']."' target='_blank' class='btn btn-success btn-sm font-weight-bold shadow-sm' style='border-radius: 8px;'>
+                                            <i class='fas fa-file-pdf mr-2'></i> Unduh Surat PDF
+                                          </a>";
+                                } elseif ($d['status'] == 'Selesai') {
+                                    echo "<br><small class='text-muted mt-1 d-block'><i class='fas fa-clock mr-1'></i> Surat sedang diproses oleh admin.</small>";
+                                }
+                                
+                                echo "</div>";
                             }
                         }
 

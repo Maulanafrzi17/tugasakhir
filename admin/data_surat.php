@@ -14,14 +14,28 @@ if (!isset($koneksi)) {
     elseif (isset($db)) { $koneksi = $db; }
 }
 
+// Include PDF Generator Engine
+require_once(__DIR__ . '/generate_surat.php');
+
 if (isset($_POST['update_surat'])) {
     $id_pengajuan = mysqli_real_escape_string($koneksi, $_POST['id_pengajuan']);
     $status_baru   = mysqli_real_escape_string($koneksi, $_POST['status']);
     
     $query_update = "UPDATE tb_pengajuan SET status='$status_baru' WHERE id_pengajuan='$id_pengajuan'";
     if (mysqli_query($koneksi, $query_update)) {
-        echo "<script>alert('Status berkas surat berhasil diperbarui!'); window.location='data_surat.php';</script>";
-        exit();
+        if ($status_baru == 'Selesai') {
+            $hasil_pdf = generateSuratPDF($id_pengajuan, $koneksi);
+            if ($hasil_pdf) {
+                echo "<script>alert('Status berhasil diperbarui ke Selesai!\\nSurat PDF telah digenerate otomatis: " . $hasil_pdf . "'); window.location='data_surat.php';</script>";
+                exit();
+            } else {
+                echo "<script>alert('Status diperbarui, namun gagal generate PDF. Pastikan data warga tersedia.'); window.location='data_surat.php';</script>";
+                exit();
+            }
+        } else {
+            echo "<script>alert('Status berkas surat berhasil diperbarui!'); window.location='data_surat.php';</script>";
+            exit();
+        }
     }
 }
 ?>
@@ -83,6 +97,7 @@ if (isset($_POST['update_surat'])) {
                                 <th>Jenis Surat</th>
                                 <th>Keperluan</th>
                                 <th>Status Berkas</th>
+                                <th class="text-center">Surat Jadi</th>
                                 <th class="text-center">Tindakan Pamong</th>
                             </tr>
                         </thead>
@@ -104,6 +119,17 @@ if (isset($_POST['update_surat'])) {
                                     <td class="text-primary font-weight-bold"><?= $row['jenis_surat']; ?></td>
                                     <td class="small text-muted"><?= $row['keterangan']; ?></td>
                                     <td><span class="badge <?= $b_class; ?> p-2" style="border-radius:30px;"><?= $row['status']; ?></span></td>
+                                    <td align="center">
+                                        <?php if (!empty($row['file_surat_jadi'])): ?>
+                                            <a href="generate_surat.php?download=1&id=<?= $row['id_pengajuan']; ?>" target="_blank" class="btn btn-sm btn-success font-weight-bold" title="Unduh PDF Surat">
+                                                <i class="fas fa-file-pdf mr-1"></i> PDF
+                                            </a>
+                                        <?php elseif ($row['status'] == 'Selesai'): ?>
+                                            <span class="badge badge-warning p-1">Gagal Generate</span>
+                                        <?php else: ?>
+                                            <span class="text-muted small">-</span>
+                                        <?php endif; ?>
+                                    </td>
                                     <td align="center">
                                         <form action="" method="POST" class="form-inline justify-content-center">
                                             <input type="hidden" name="id_pengajuan" value="<?= $row['id_pengajuan']; ?>">

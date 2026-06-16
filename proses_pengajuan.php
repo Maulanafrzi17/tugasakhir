@@ -3,6 +3,11 @@ session_start();
 // Menghubungkan ke folder config sesuai struktur project Anda
 include "config/koneksi.php"; 
 
+if (!isset($koneksi)) {
+    if (isset($conn)) { $koneksi = $conn; }
+    elseif (isset($db)) { $koneksi = $db; }
+}
+
 if (isset($_POST['pengajuan'])) {
     $kewarganegaraan = $_POST['kewarganegaraan'];
     $nik_paspor      = ($kewarganegaraan == 'WNA') ? $_POST['no_paspor'] : $_POST['nik'];
@@ -113,9 +118,11 @@ if (isset($_POST['pengajuan'])) {
                         <select name="jenis_surat" class="form-control" required>
                             <option value="">-- Pilih Jenis Surat --</option>
                             <option value="Surat Keterangan Domisili">Surat Keterangan Domisili</option>
-                            <option value="Surat Pengantar">Surat Pengantar</option>
-                            <option value="Surat Keterangan Tempat Tinggal">Surat Keterangan Tempat Tinggal (SKTT - Khusus WNA)</option>
+                            <option value="Surat Keterangan Tidak Mampu">Surat Keterangan Tidak Mampu (SKTM)</option>
                             <option value="Surat Keterangan Usaha">Surat Keterangan Usaha (SKU)</option>
+                            <option value="Surat Keterangan Kelahiran">Surat Keterangan Kelahiran</option>
+                            <option value="Surat Keterangan Pindah">Surat Keterangan Pindah</option>
+                            <option value="Surat Keterangan Kematian">Surat Keterangan Kematian</option>
                         </select>
                     </div>
 

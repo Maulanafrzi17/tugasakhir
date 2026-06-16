@@ -1,2 +1,12 @@
 .vs/
 *.log
+lib/fpdf.zip
+lib/extract.php
+lib/doc/
+lib/tutorial/
+lib/makefont/
+lib/FAQ.htm
+lib/changelog.htm
+lib/fpdf.css
+lib/install.txt
+upload/surat/generated/

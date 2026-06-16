@@ -13,6 +13,9 @@ if (!isset($koneksi)) {
     elseif (isset($db)) { $koneksi = $db; }
 }
 
+// Include PDF Generator Engine
+require_once(__DIR__ . '/generate_surat.php');
+
 // ==================== LOGIKA UPDATE STATUS SURAT ====================
 if (isset($_POST['update_status'])) {
     $id_pengajuan = $_POST['id_pengajuan'];
@@ -20,7 +23,17 @@ if (isset($_POST['update_status'])) {
 
     $update = mysqli_query($koneksi, "UPDATE tb_pengajuan SET status='$status_baru' WHERE id_pengajuan='$id_pengajuan'");
     if ($update) {
-        echo "<script>alert('Status pengajuan surat berhasil diperbarui!'); window.location='cek_surat.php';</script>";
+        // AUTO-GENERATE PDF ketika status diubah ke "Selesai"
+        if ($status_baru == 'Selesai') {
+            $hasil_pdf = generateSuratPDF($id_pengajuan, $koneksi);
+            if ($hasil_pdf) {
+                echo "<script>alert('Status berhasil diperbarui ke Selesai!\nSurat PDF telah digenerate otomatis: " . $hasil_pdf . "'); window.location='cek_surat.php';</script>";
+            } else {
+                echo "<script>alert('Status diperbarui, namun gagal generate PDF. Pastikan data warga tersedia.'); window.location='cek_surat.php';</script>";
+            }
+        } else {
+            echo "<script>alert('Status pengajuan surat berhasil diperbarui!'); window.location='cek_surat.php';</script>";
+        }
     } else {
         echo "<script>alert('Gagal memperbarui status: " . mysqli_error($koneksi) . "');</script>";
     }
@@ -124,13 +137,14 @@ if (isset($_GET['hapus'])) {
                     <table class="table table-bordered table-hover vertical-align-middle">
                         <thead class="text-center">
                             <tr>
-                                <th width="5%">No</th>
-                                <th width="8%">Warga</th>
-                                <th width="15%">NIK / Paspor</th>
-                                <th width="18%">Nama Lengkap</th>
-                                <th width="20%">Jenis Surat</th>
-                                <th width="12%">Status Berkas</th>
-                                <th width="22%">Aksi Pengubahan</th>
+                                <th width="4%">No</th>
+                                <th width="6%">Warga</th>
+                                <th width="12%">NIK / Paspor</th>
+                                <th width="14%">Nama Lengkap</th>
+                                <th width="16%">Jenis Surat</th>
+                                <th width="10%">Status</th>
+                                <th width="12%">Surat Jadi</th>
+                                <th width="26%">Aksi Pengubahan</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -168,6 +182,17 @@ if (isset($_GET['hapus'])) {
                                                 <?php echo $row['status']; ?>
                                             </span>
                                         </td>
+                                        <td class="text-center">
+                                            <?php if (!empty($row['file_surat_jadi'])): ?>
+                                                <a href="generate_surat.php?download=1&id=<?php echo $row['id_pengajuan']; ?>" target="_blank" class="btn btn-sm btn-success font-weight-bold" title="Unduh PDF Surat">
+                                                    <i class="fas fa-file-pdf mr-1"></i> PDF
+                                                </a>
+                                            <?php elseif ($row['status'] == 'Selesai'): ?>
+                                                <span class="badge badge-warning p-1">Gagal Generate</span>
+                                            <?php else: ?>
+                                                <span class="text-muted small">-</span>
+                                            <?php endif; ?>
+                                        </td>
                                         <td>
                                             <!-- Form Aksi Update Status -->
                                             <form action="" method="POST" class="form-inline d-flex justify-content-between">
@@ -178,14 +203,14 @@ if (isset($_GET['hapus'])) {
                                                     <option value="Selesai" <?php if($row['status']=='Selesai') echo 'selected'; ?>>Selesai</option>
                                                 </select>
                                                 <button type="submit" name="update_status" class="btn btn-sm btn-dark font-weight-bold mr-1"><i class="fas fa-save"></i></button>
-                                                <a href="cek_surat.php?hapus=<?php echo $row['id_pengajuan']; ?>" class="btn btn-sm btn-danger" onclick="return confirm('Apakah Anda yakin ingin menghapus pengajuan ini?');"><i class="fas fa-trash"></i></a>
+                                                <a href="cek_surat.php?hapus=<?php echo $row['id_pengajuan']; ?>" class="btn btn-sm btn-danger" onclick="return confirm('Apakah Anda yakin ingin menghapus pengajuan ini?');" title="Hapus"><i class="fas fa-trash"></i></a>
                                             </form>
                                         </td>
                                     </tr>
                                     <?php
                                 }
                             } else {
-                                echo "<tr><td colspan='7' class='text-center text-muted font-italic py-4'>Belum ada data permohonan surat masuk.</td></tr>";
+                                echo "<tr><td colspan='8' class='text-center text-muted font-italic py-4'>Belum ada data permohonan surat masuk.</td></tr>";
                             }
                             ?>
                         </tbody>

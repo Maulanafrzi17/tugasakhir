@@ -70,8 +70,11 @@ $status_warga = (isset($_GET['type']) && $_GET['type'] == 'wna') ? 'WNA' : 'WNI'
                                 <select name="jenis_surat" class="form-control form-control-lg" required>
                                     <option value="">-- Klik untuk Pilih Jenis Surat --</option>
                                     <option value="Surat Keterangan Domisili">Surat Keterangan Domisili</option>
-                                    <option value="Surat Pengantar">Surat Pengantar Umum</option>
+                                    <option value="Surat Keterangan Tidak Mampu">Surat Keterangan Tidak Mampu (SKTM)</option>
                                     <option value="Surat Keterangan Usaha">Surat Keterangan Usaha (SKU)</option>
+                                    <option value="Surat Keterangan Kelahiran">Surat Keterangan Kelahiran</option>
+                                    <option value="Surat Keterangan Pindah">Surat Keterangan Pindah</option>
+                                    <option value="Surat Keterangan Kematian">Surat Keterangan Kematian</option>
                                 </select>
                             </div>
 

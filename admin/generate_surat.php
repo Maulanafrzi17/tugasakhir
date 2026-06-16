@@ -37,7 +37,8 @@ class SuratPDF extends FPDF
         // Logo desa (jika ada)
         $logo_path = __DIR__ . '/../assets/img/logo.png';
         if (file_exists($logo_path)) {
-            $this->Image($logo_path, 15, 10, 20, 20);
+            // Lebar 18mm, tinggi otomatis (0) agar rasio tetap terjaga (tidak penyek)
+            $this->Image($logo_path, 15, 10, 18, 0);
         }
 
         // Kop Surat - Header
